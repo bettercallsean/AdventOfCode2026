@@ -93,6 +93,7 @@ fn is_tree(forest: &Vec<Vec<char>>, x: usize, y: usize) -> bool {
     x < forest.len() && y < forest[0].len() && forest[x][y] == '#'
 }
 
+#[allow(dead_code)]
 fn tree_printer(forest: &Vec<Vec<char>>, coords: &Vec<(usize, usize)>) {
     println!("Tree at position: ({}, {})", coords[0].0, coords[0].1);
     for i in 0..forest.len() {
@@ -113,13 +114,13 @@ mod tests {
 
     #[test]
     fn test_part_one() {
-        let result = part_one(&advent_of_code::template::read_file("examples", DAY));
-        assert_eq!(result, Some(30));
+        let result = part_one(&&advent_of_code::template::read_file_part("examples", DAY, 1));
+        assert_eq!(result, Some(5));
     }
 
     #[test]
     fn test_part_two() {
-        let result = part_two(&advent_of_code::template::read_file("examples", DAY));
+        let result = part_two(&&advent_of_code::template::read_file_part("examples", DAY, 2));
         assert_eq!(result, Some(5));
     }
 }
